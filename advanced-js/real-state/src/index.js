@@ -1,28 +1,36 @@
-import { propertiesArr as properties} from '../res/data/data.js';
-import { placeholder_obj as placeholder} from '../res/data/placeholderObj.js';
-import getArea from "../functions/getArea.js";
+import { propertiesArr as props } from '../res/data/data.js'
+import { placeholder_obj as placeholder } from '../res/data/placeholderObj.js';
 
-const containerEl = document.querySelector('.container');
+const contEl = document.querySelector('.container');
 
-function renderHTML (el, saleObj = placeholder) {
-    let DOMStrings = saleObj.map( (prop) => {
-        // const {l, c, p, d, r, i, gA} = prop;
+const getDomString = (properties=placeholder) => {
+    return properties.map( (prop) => {
+        
+        const {
+            location, 
+            currency,
+            price,
+            description,
+            rooms,
+            image,
+            area
+        } = prop
 
         return `<section class="card">
-                    <img src="${prop.image}" alt="property image"/>
+                    <img src="${image}" alt="property-image">
                     <div class="card-right">
-                        <h2>${prop.location}</h2>
-                        <h3>${prop.currency}${prop.price}</h3>
-                        <p>${prop.description}</p>
-                        <h3>${prop.area} m&sup2;</h3>
-                    </div>
-                </section>`;
-    }).join('\n');
-
-    console.log(DOMStrings);
-    el.innerHTML = DOMStrings;
-
+                        <h2>${location}</h2>
+                        <h3>${currency} ${price}</h3>
+                        <p>${description}</p>
+                        <h3>${area} m&sup2</h3>
+                    </div> 
+                </section>`
+    }).join('\n')
 }
 
-// renderHTML(containerEl);
-renderHTML(containerEl, properties);
+function renderHTML(domEl, domStr) {
+    domEl.innerHTML = domStr;
+}
+
+const domStr = getDomString(props)
+renderHTML(contEl, domStr)

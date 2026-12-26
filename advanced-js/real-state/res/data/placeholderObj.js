@@ -1,4 +1,4 @@
-import getArea from "../../functions/getArea.js";
+import getArea from '../../functions/getArea.js'
 
 
 

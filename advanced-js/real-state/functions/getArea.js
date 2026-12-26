@@ -1,8 +1,6 @@
-const getArea = (rooms) => {
-            const area = rooms.reduce( (accumulator, currentValue) => {
-                return accumulator = accumulator + currentValue;
-            }, 0 );
-            return area;
-};
-
-export default getArea;
+export default function getArea(rooms) {
+    const area = rooms.reduce( (acc, curr) => {
+        return acc = acc+curr
+    }, 0);
+    return area
+}

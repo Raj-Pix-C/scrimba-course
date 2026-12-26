@@ -1,32 +1,27 @@
-import getFakeStockData from "./fakeStockAPI.js";
+import getFakeStockData from './fakeStockAPI.js'
 
+const xardEl = document.querySelector('#sc0')
+let stockdata = getFakeStockData()
+let lastPrice = stockdata.price
 
-const card0El = document.getElementById('sc0');
-
-let stockData = getFakeStockData();
-let lastPrice = stockData.Price;
 const orb = [
     "🟢", 
     "🔴", 
     "🟡"
 ];
 
-function updateStockCard(htmlEl) {
-    const index = stockData.Price > lastPrice ? 0 : (stockData.Price < lastPrice ? 1 : 2);
+function updateStock(domEl, stock, lp) {
+    let idx = stock.price > lp ? 0 : (stock.price < lp ? 1 : 0)
 
-    htmlEl.innerHTML = `
-        <p>Name: ${stockData.Name}</p>
-        <p>Symbol: ${stockData.Symbol}</p>
-        <p>Price: $${stockData.Price}
-            ${orb[index]}
-        </p>
-        <p>Time: ${stockData.Time}</p>
-    `;
-    // console.log(index);
-
-    lastPrice = stockData.Price;
-    stockData = getFakeStockData();
-    setTimeout(updateStockCard, 1499, htmlEl);
+    domEl.innerHTML = `
+        <p>Name: ${stock.name}</p>
+        <p>Symbol: ${stock.symbol}</p>
+        <p>Price: $${stock.price}${orb[idx]}</p>
+        <p>Time: ${stock.time}</p>        
+    `
+    lp = stock.price
+    stock = getFakeStockData()
+    setTimeout(updateStock, 1000, domEl, stock, lp)
 }
 
-updateStockCard(card0El);
+updateStock(xardEl, stockdata, lastPrice)
